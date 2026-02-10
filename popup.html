@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Generador de Carpetas</title>
+  <style>
+    body {
+      max-width: 600px;
+      margin: 0 auto;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      padding: 15px;
+      background-color: #f9f9f9;
+      color: #333;
+    }
+
+    h2 {
+      font-size: 18px;
+      margin-top: 0;
+      color: #2c3e50;
+      text-align: center;
+    }
+
+    .container {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    button {
+      background-color: #3498db;
+      color: white;
+      border: none;
+      padding: 10px 15px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 14px;
+      transition: background-color 0.2s;
+      width: 100%;
+    }
+
+    button:hover {
+      background-color: #2980b9;
+    }
+
+    #status {
+      margin-top: 10px;
+      font-size: 12px;
+      padding: 8px;
+      border-radius: 4px;
+      display: none;
+    }
+
+    .success {
+      background-color: #d4edda;
+      color: #155724;
+      border: 1px solid #c3e6cb;
+    }
+
+    .error {
+      background-color: #f8d7da;
+      color: #721c24;
+      border: 1px solid #f5c6cb;
+    }
+
+    .folder-list {
+      font-size: 11px;
+      color: #666;
+      margin-top: 10px;
+      border-top: 1px solid #eee;
+      padding-top: 10px;
+    }
+
+    .folder-list ul {
+      padding-left: 20px;
+      margin: 5px 0;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <h2>Generador de Carpetas</h2>
+    <p style="font-size: 13px; text-align: center; margin-bottom: 15px;">
+      Selecciona una carpeta para crear las 10 subcarpetas automáticamente.
+    </p>
+
+    <button id="selectBtn">1. Seleccionar Carpeta</button>
+    <div id="selectedFolder"
+      style="font-size: 12px; text-align: center; color: #555; font-style: italic; min-height: 20px;"></div>
+    <button id="generateBtn" disabled style="background-color: #95a5a6; cursor: not-allowed;">2. Generar
+      Carpetas</button>
+
+    <div id="status"></div>
+
+    <div class="folder-list">
+      <strong>Carpetas a crear:</strong>
+      <ul>
+        <li>1. Acords de Govern</li>
+        <li>2. Informes</li>
+        <li>3. Actes</li>
+        <li>4. CCAA</li>
+        <li>5. Notes</li>
+        <li>... y 5 más</li>
+      </ul>
+    </div>
+  </div>
+  <script src="popup.js"></script>
+</body>
+
+</html>

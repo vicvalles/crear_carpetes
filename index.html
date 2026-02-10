@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Visualitza els estatuts de totes les entitats del sector públic de la Generalitat de Catalunya">
+  <title>Estatuts del Sector Públic - Generalitat de Catalunya</title>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Styles -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <div class="container">
+      <div class="header-content">
+        <!-- Top Section -->
+        <div class="header-top">
+          <div class="logo">
+            <div class="logo-icon">GC</div>
+            <div class="logo-text">
+              <h1>Estatuts del Sector Públic</h1>
+              <p>Generalitat de Catalunya</p>
+            </div>
+          </div>
+          
+          <div class="stats">
+            <div class="stat-item">
+              <span class="stat-value" id="totalEntities">0</span>
+              <span class="stat-label">Entitats</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-value" id="entityTypes">0</span>
+              <span class="stat-label">Tipus</span>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Search & Filters -->
+        <div class="search-filters">
+          <div class="search-box">
+            <span class="search-icon">🔍</span>
+            <input 
+              type="text" 
+              class="search-input" 
+              id="searchInput"
+              placeholder="Cerca per nom, tipus o paraules clau..."
+              autocomplete="off"
+            >
+          </div>
+          
+          <div class="filter-group" id="filterGroup">
+            <button class="filter-btn active" data-filter="all">Totes</button>
+            <button class="filter-btn" data-filter="organisme">Organismes Autònoms</button>
+            <button class="filter-btn" data-filter="empresa">Empreses Públiques</button>
+            <button class="filter-btn" data-filter="consorci">Consorcis</button>
+            <button class="filter-btn" data-filter="fundacio">Fundacions</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+  
+  <!-- Main Content -->
+  <main class="main">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Entitats del Sector Públic</h2>
+        <p class="section-description" id="resultsCount">Carregant entitats...</p>
+      </div>
+      
+      <!-- Entity Grid -->
+      <div class="entity-grid" id="entityGrid">
+        <!-- Entities will be dynamically inserted here -->
+      </div>
+      
+      <!-- Empty State -->
+      <div class="empty-state" id="emptyState" style="display: none;">
+        <div class="empty-state-icon">📋</div>
+        <h3>No s'han trobat entitats</h3>
+        <p>Prova d'ajustar els filtres o la cerca per veure més resultats.</p>
+      </div>
+    </div>
+  </main>
+  
+  <!-- Modal for Statute Details -->
+  <div class="modal" id="statuteModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <div class="modal-title-section">
+          <h2 id="modalEntityName">Nom de l'Entitat</h2>
+          <div class="modal-meta">
+            <span class="modal-meta-item">
+              <span>📋</span>
+              <span id="modalEntityType">Tipus</span>
+            </span>
+            <span class="modal-meta-item">
+              <span>🏛️</span>
+              <span id="modalEntitySector">Sector</span>
+            </span>
+            <span class="modal-meta-item">
+              <span>📅</span>
+              <span id="modalEntityDate">Data</span>
+            </span>
+          </div>
+        </div>
+        <button class="close-modal" id="closeModal">✕</button>
+      </div>
+      
+      <div class="modal-body" id="modalBody">
+        <!-- Statute content will be dynamically inserted here -->
+      </div>
+    </div>
+  </div>
+  
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <p>&copy; 2025 Generalitat de Catalunya - Portal d'Estatuts del Sector Públic</p>
+      </div>
+    </div>
+  </footer>
+  
+  <!-- JavaScript -->
+  <script src="app.js"></script>
+</body>
+</html>

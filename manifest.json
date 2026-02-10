@@ -1,0 +1,17 @@
+{
+  "manifest_version": 3,
+  "name": "Generador de Carpetas",
+  "version": "1.0",
+  "description": "Genera automáticamente 10 carpetas específicas dentro de un directorio seleccionado.",
+  "action": {
+    "default_icon": {
+      "16": "icon.png",
+      "48": "icon.png",
+      "128": "icon.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "permissions": []
+}
